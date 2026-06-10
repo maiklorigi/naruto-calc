@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Калькулятор Наруто</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="NarutoCalc">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <meta name="theme-color" content="#ff6600">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@700&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #1a0a00;
+      background-image:
+        radial-gradient(ellipse at top, #3d1a00 0%, #1a0a00 60%),
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ff6600' fill-opacity='0.05'%3E%3Cpath d='M30 0L60 30L30 60L0 30z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      font-family: 'Nunito', sans-serif;
+    }
+
+    .calculator {
+      background: linear-gradient(145deg, #2a1000, #1a0800);
+      border: 3px solid #ff6600;
+      border-radius: 20px;
+      padding: 24px;
+      width: 340px;
+      box-shadow:
+        0 0 30px #ff660066,
+        0 0 60px #ff330033,
+        inset 0 0 20px #ff330011;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .header h1 {
+      font-family: 'Bangers', cursive;
+      font-size: 2rem;
+      color: #ff6600;
+      text-shadow: 0 0 10px #ff6600, 0 0 20px #ff3300;
+      letter-spacing: 2px;
+    }
+
+    .header p {
+      color: #ff990066;
+      font-size: 0.75rem;
+      letter-spacing: 1px;
+    }
+
+    .symbol {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 8px;
+      filter: drop-shadow(0 0 8px #ff6600);
+    }
+
+    .display {
+      background: #0d0500;
+      border: 2px solid #ff6600;
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      text-align: right;
+      min-height: 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .display .expression {
+      color: #ff660088;
+      font-size: 0.85rem;
+      min-height: 20px;
+      word-break: break-all;
+    }
+
+    .display .result {
+      color: #ff9900;
+      font-size: 2rem;
+      font-weight: 700;
+      text-shadow: 0 0 8px #ff6600;
+      word-break: break-all;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    button {
+      padding: 16px 0;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.1s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    button:active { transform: scale(0.93); }
+
+    .btn-num {
+      background: linear-gradient(145deg, #3a1800, #2a1000);
+      color: #ffcc88;
+      border: 1px solid #ff660044;
+    }
+
+    .btn-num:hover {
+      background: linear-gradient(145deg, #4a2200, #3a1800);
+      border-color: #ff6600;
+      box-shadow: 0 0 10px #ff660044;
+    }
+
+    .btn-op {
+      background: linear-gradient(145deg, #cc4400, #aa3300);
+      color: #fff;
+      border: 1px solid #ff6600;
+      text-shadow: 0 1px 2px #0005;
+    }
+
+    .btn-op:hover {
+      background: linear-gradient(145deg, #ff5500, #cc4400);
+      box-shadow: 0 0 15px #ff660077;
+    }
+
+    .btn-clear {
+      background: linear-gradient(145deg, #660000, #440000);
+      color: #ff6666;
+      border: 1px solid #ff000044;
+      grid-column: span 2;
+    }
+
+    .btn-clear:hover {
+      background: linear-gradient(145deg, #880000, #660000);
+      box-shadow: 0 0 15px #ff000044;
+    }
+
+    .btn-eq {
+      background: linear-gradient(145deg, #ff6600, #cc4400);
+      color: #fff;
+      border: 1px solid #ff9900;
+      grid-column: span 2;
+      font-size: 1.3rem;
+      box-shadow: 0 0 15px #ff660055;
+    }
+
+    .btn-eq:hover {
+      background: linear-gradient(145deg, #ff8800, #ff6600);
+      box-shadow: 0 0 25px #ff660099;
+    }
+
+    .btn-zero { grid-column: span 2; }
+
+    .footer {
+      text-align: center;
+      margin-top: 16px;
+      color: #ff660044;
+      font-size: 0.7rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <div class="header">
+      <div class="symbol">🍥</div>
+      <h1>НАРУТО CALC</h1>
+      <p>Дattebayo! Считай как хокаге!</p>
+    </div>
+
+    <div class="display">
+      <div class="expression" id="expression"></div>
+      <div class="result" id="result">0</div>
+    </div>
+
+    <div class="buttons">
+      <button class="btn-clear" onclick="clearAll()">Очистить</button>
+      <button class="btn-op" onclick="deleteLast()">⌫</button>
+      <button class="btn-op" onclick="append('%')">%</button>
+
+      <button class="btn-num" onclick="append('7')">7</button>
+      <button class="btn-num" onclick="append('8')">8</button>
+      <button class="btn-num" onclick="append('9')">9</button>
+      <button class="btn-op" onclick="append('÷')">÷</button>
+
+      <button class="btn-num" onclick="append('4')">4</button>
+      <button class="btn-num" onclick="append('5')">5</button>
+      <button class="btn-num" onclick="append('6')">6</button>
+      <button class="btn-op" onclick="append('×')">×</button>
+
+      <button class="btn-num" onclick="append('1')">1</button>
+      <button class="btn-num" onclick="append('2')">2</button>
+      <button class="btn-num" onclick="append('3')">3</button>
+      <button class="btn-op" onclick="append('-')">−</button>
+
+      <button class="btn-num btn-zero" onclick="append('0')">0</button>
+      <button class="btn-num" onclick="append('.')">.</button>
+      <button class="btn-op" onclick="append('+')">+</button>
+
+      <button class="btn-eq" onclick="calculate()">= Дattebayo!</button>
+    </div>
+
+    <div class="footer">🌀 Чакра вычислений активирована 🌀</div>
+  </div>
+
+  <script>
+    let expression = '';
+
+    function updateDisplay() {
+      document.getElementById('expression').textContent = expression;
+    }
+
+    function append(val) {
+      expression += val;
+      updateDisplay();
+      document.getElementById('result').textContent = expression;
+    }
+
+    function clearAll() {
+      expression = '';
+      document.getElementById('result').textContent = '0';
+      document.getElementById('expression').textContent = '';
+    }
+
+    function deleteLast() {
+      expression = expression.slice(0, -1);
+      updateDisplay();
+      document.getElementById('result').textContent = expression || '0';
+    }
+
+    function calculate() {
+      try {
+        const expr = expression
+          .replace(/÷/g, '/')
+          .replace(/×/g, '*')
+          .replace(/−/g, '-')
+          .replace(/(\d)%/g, '($1/100)');
+        const result = Function('"use strict"; return (' + expr + ')')();
+        document.getElementById('expression').textContent = expression + ' =';
+        document.getElementById('result').textContent = parseFloat(result.toFixed(10));
+        expression = String(parseFloat(result.toFixed(10)));
+      } catch {
+        document.getElementById('result').textContent = 'Ошибка чакры!';
+        expression = '';
+      }
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key >= '0' && e.key <= '9') append(e.key);
+      else if (e.key === '+') append('+');
+      else if (e.key === '-') append('-');
+      else if (e.key === '*') append('×');
+      else if (e.key === '/') { e.preventDefault(); append('÷'); }
+      else if (e.key === '.') append('.');
+      else if (e.key === '%') append('%');
+      else if (e.key === 'Enter' || e.key === '=') calculate();
+      else if (e.key === 'Backspace') deleteLast();
+      else if (e.key === 'Escape') clearAll();
+    });
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js');
+    }
+  </script>
+</body>
+</html>

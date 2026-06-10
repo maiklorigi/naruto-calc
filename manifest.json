@@ -1,0 +1,18 @@
+{
+  "name": "Наруто Калькулятор",
+  "short_name": "NarutoCalc",
+  "description": "Калькулятор в стиле Наруто — Дattebayo!",
+  "start_url": "/naruto-calc/",
+  "display": "standalone",
+  "background_color": "#1a0a00",
+  "theme_color": "#ff6600",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
